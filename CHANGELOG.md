@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare nested JSON collections by content even when their generic types differ.
+
 - Record a drift and return null for non-finite inputs to `toInt`.
 
 ## 0.1.5
