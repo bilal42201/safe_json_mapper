@@ -11,6 +11,21 @@ void main() {
   });
 
   group('SafeJsonMapper Type Conversions', () {
+    test('non-finite numbers record int drifts instead of throwing', () {
+      for (final value in [
+        double.nan,
+        double.infinity,
+        double.negativeInfinity,
+      ]) {
+        SafeJsonMapper.clearDrifts();
+        expect(SafeJsonMapper.toInt(value, 'count', isRequired: true), isNull);
+        final drift = SafeJsonMapper.lastDrifts.single;
+        expect(drift.field, 'count');
+        expect(drift.expected, 'int -> required');
+        expect(drift.received, value.toString());
+      }
+    });
+
     test('toInt conversions', () {
       expect(SafeJsonMapper.toInt(123, 'test'), 123);
       expect(SafeJsonMapper.toInt('123', 'test'), 123);

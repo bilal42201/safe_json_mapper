@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Record a drift and return null for non-finite inputs to `toInt`.
+
 ## 0.1.5
 
 - Add secure GitHub Actions CI and OIDC-based pub.dev publishing automation.
