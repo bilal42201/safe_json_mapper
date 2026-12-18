@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:safe_json_mapper/safe_json_mapper.dart';
 import 'package:safe_json_mapper_example/models.dart';
 
