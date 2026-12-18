@@ -11,8 +11,12 @@ void main() {
   });
 
   test('deep equality compares JSON contents across collection types', () {
-    final typed = <String, List<int>>{'ids': [1, 2]};
-    final decoded = <String, dynamic>{'ids': <dynamic>[1, 2]};
+    final typed = <String, List<int>>{
+      'ids': [1, 2],
+    };
+    final decoded = <String, dynamic>{
+      'ids': <dynamic>[1, 2],
+    };
     expect(SafeJsonMapper.deepEquals(typed, decoded), isTrue);
     expect(SafeJsonMapper.deepEquals(decoded, typed), isTrue);
     expect(SafeJsonMapper.deepHash(typed), SafeJsonMapper.deepHash(decoded));
