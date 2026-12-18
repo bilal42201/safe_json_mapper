@@ -339,14 +339,10 @@ class SafeJsonMapper {
     bool isRequired = false,
   }) {
     if (value == null) return null;
-    if (value is int) return value;
-
     int? result;
     if (value is String) {
       result = int.tryParse(value);
-    } else if (value is double) {
-      result = value.toInt();
-    } else if (value is num) {
+    } else if (value is num && value.isFinite) {
       result = value.toInt();
     }
 
