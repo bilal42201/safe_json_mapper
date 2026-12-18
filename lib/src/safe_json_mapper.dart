@@ -776,10 +776,8 @@ class SafeJsonMapper {
   static bool deepEquals(dynamic a, dynamic b) {
     if (identical(a, b)) return true;
     if (a == null || b == null) return false;
-    if (a.runtimeType != b.runtimeType) return false;
-
     if (a is List) {
-      if (a.length != b.length) return false;
+      if (b is! List || a.length != b.length) return false;
       for (int i = 0; i < a.length; i++) {
         if (!deepEquals(a[i], b[i])) return false;
       }
@@ -787,7 +785,7 @@ class SafeJsonMapper {
     }
 
     if (a is Map) {
-      if (a.length != b.length) return false;
+      if (b is! Map || a.length != b.length) return false;
       for (final key in a.keys) {
         if (!b.containsKey(key)) return false;
         if (!deepEquals(a[key], b[key])) return false;
@@ -795,7 +793,7 @@ class SafeJsonMapper {
       return true;
     }
 
-    return a == b;
+    return a.runtimeType == b.runtimeType && a == b;
   }
 
   /// Computes a deep hash code for a value.
