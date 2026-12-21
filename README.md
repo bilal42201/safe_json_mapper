@@ -193,6 +193,23 @@ SafeJsonMapper.errorPolicy = SafeJsonModelErrorPolicy.silent;
 ```
 
 
+## Unix timestamps on the VM and web
+
+`SafeJsonMapper.toDateTime` reads integers as milliseconds and doubles as
+seconds. On JavaScript targets, a number such as `1704067200.0` can also pass
+the integer check. Treating that value as milliseconds gives a date in 1970.
+
+If your API specifies **seconds**, convert to integer milliseconds before
+mapping. For example, `1704067200.125` becomes `1704067200125` and represents
+`2024-01-01T00:00:00.125Z`. For an API that supplies integer milliseconds,
+pass the value directly.
+
+Run the [timestamp example](https://github.com/greelogix/safe_json_mapper/blob/main/example/epoch_units.dart) from the repository root.
+
+```sh
+dart run example/epoch_units.dart
+```
+
 ## Diagnostics
 
 Access drift information after parsing:
