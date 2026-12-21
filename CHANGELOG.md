@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6
 
 - Compare nested JSON collections by content even when their generic types differ.
 
