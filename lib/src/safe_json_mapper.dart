@@ -491,14 +491,18 @@ class SafeJsonMapper {
     if (value == null) return null;
     if (value is DateTime) return value;
 
+    // Dart DateTime supports at most 100 million days on either side of
+    // the epoch. Check before multiplying to avoid overflowing large inputs.
+    const maxMillis = 8640000000000000;
+    const maxSeconds = maxMillis ~/ 1000;
     DateTime? result;
     if (value is String) {
       result = DateTime.tryParse(value);
     } else if (value is int) {
-      // Assume milliseconds since epoch
-      result = DateTime.fromMillisecondsSinceEpoch(value);
-    } else if (value is double) {
-      // Assume seconds since epoch with decimal milliseconds
+      if (value >= -maxMillis && value <= maxMillis) {
+        result = DateTime.fromMillisecondsSinceEpoch(value);
+      }
+    } else if (value is double && value >= -maxSeconds && value <= maxSeconds) {
       final seconds = value.truncate();
       final milliseconds = ((value - seconds) * 1000).round();
       result = DateTime.fromMillisecondsSinceEpoch(
