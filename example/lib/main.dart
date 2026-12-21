@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:safe_json_mapper/safe_json_mapper.dart';
 import 'package:safe_json_mapper_example/models.dart';
@@ -93,14 +95,8 @@ ${user != null ? "User ID: ${user.id}\nUser Name: ${user.name}\nActive: ${user.i
     }
   }
 
-  String _prettyJson(Map<String, dynamic> json) {
-    // Simple pretty print
-    return json
-        .toString()
-        .replaceAll('{', '{\n  ')
-        .replaceAll(', ', ',\n  ')
-        .replaceAll('}', '\n}');
-  }
+  String _prettyJson(Map<String, dynamic> json) =>
+      const JsonEncoder.withIndent('  ').convert(json);
 
   @override
   Widget build(BuildContext context) {
