@@ -144,6 +144,19 @@ void main() {
 ```
 
 
+### Registering models together
+
+Code generation creates registration functions. Run them before parsing, including those for nested models. To group registration at startup, pass a callback to \`initialize\`.
+
+```dart
+SafeJsonMapper.initialize(() {
+  registerUser();
+  registerProfile();
+});
+```
+
+Calling \`initialize()\` without a callback does nothing. Generating the files alone also does not register providers at runtime.
+
 ## Annotations
 
 ### Class Annotation
