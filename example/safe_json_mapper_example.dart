@@ -17,7 +17,7 @@ class Customer {
 }
 
 void main() {
-  registerCustomer();
+  SafeJsonMapper.initialize(registerCustomer);
   final customer = SafeJsonMapper.fromJson<Customer>({
     'id': '42',
     'full_name': 'Greelogix',

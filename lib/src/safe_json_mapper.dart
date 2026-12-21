@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'annotations.dart';
 
 /// A type alias for a JSON object (map of strings to dynamic values).
@@ -100,13 +101,20 @@ class SafeJsonMapper {
   /// Internal storage for drift logs during the current parsing operation.
   static final List<SafeJsonDrift> _currentDrifts = [];
 
-  /// Initializes all generated providers automatically.
+  /// Runs the supplied model registration callback synchronously.
   ///
-  /// Call this once in your app's initialization code (e.g., `main()`)
-  /// instead of calling individual `register<ModelName>()` functions manually.
+  /// Generated providers must be registered explicitly. This method does not
+  /// discover models; calling it without a callback does nothing.
   ///
-  /// You can optionally pass [additionalInitializers] to run custom
-  /// initialization logic after the providers are registered.
+  /// Pass a callback that calls each generated registration function, or call
+  /// those functions directly before mapping their models.
+  ///
+  /// ```dart
+  /// SafeJsonMapper.initialize(() {
+  ///   registerUser();
+  ///   registerProfile();
+  /// });
+  /// ```
   static void initialize([void Function()? additionalInitializers]) {
     additionalInitializers?.call();
   }
@@ -165,7 +173,8 @@ class SafeJsonMapper {
       throw SafeJsonMappingException(
         "No SafeJsonMapper provider registered for type $T. \n"
         "Registered types: [$registeredTypes]. \n"
-        "Did you call SafeJsonMapper.initialize() or run build_runner?",
+        "Generate the provider with build_runner, then call register$T() "
+        "before mapping this type.",
         [],
       );
     }
