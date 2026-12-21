@@ -29,7 +29,7 @@ Add these dependencies to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  safe_json_mapper: ^0.1.4
+  safe_json_mapper: ^0.1.7
 
 dev_dependencies:
   build_runner: ^2.16.2
