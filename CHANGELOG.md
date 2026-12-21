@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- Clarify explicit model registration and improve the missing-provider error message.
+
 ## 0.1.6
 
 - Compare nested JSON collections by content even when their generic types differ.
